@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres ser mi San Valentín?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: pink;
+      text-align: center;
+      padding: 50px;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    img { width: 300px; border-radius: 15px; }
+    h2 { color: #d6336c; font-size: 36px; }
+    p { font-size: 22px; }
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 200px;
+    }
+    button {
+      border: none;
+      padding: 20px 40px;
+      border-radius: 12px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+    .yes {
+      background-color: #ff69b4;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+    .no {
+      background-color: #ccc;
+      color: black;
+      z-index: 2;
+    }
+    .size1 { transform: translateX(-50%) scale(1); }
+    .size2 { transform: translateX(-50%) scale(2); }
+    .size3 { transform: translateX(-50%) scale(3); }
+    .size4 { transform: translateX(-50%) scale(4); }
+    .size5 { transform: translateX(-50%) scale(5); }
+    .size6 { transform: translateX(-50%) scale(6); }
+    .size7 { transform: translateX(-50%) scale(7); }
+    .size8 { transform: translateX(-50%) scale(8); }
+    .size9 { transform: translateX(-50%) scale(9); }
+    .size10 { transform: translateX(-50%) scale(10); }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <img src="Amy.jpeg" alt="gatito tierno">
+    <h2>Chinita bella ¿quieres ser mi San Valentín?</h2>
+    <p>Prometo hacer lo mejor que pueda y esté a mi alcance para hacerte muy feliz</p>
+
+    <div class="buttons">
+      <button class="yes size1" id="btnSi" onclick="respuestaSi()">Sí</button>
+      <button class="no" id="btnNo" onclick="respuestaNo()">No</button>
+    </div>
+
+    <p id="mensaje"></p>
+  </div>
+
+  <script>
+    let nivel = 1;
+
+    function respuestaSi() {
+      window.location.href = "gracias.html"; // asegúrate que exista
+    }
+
+    function respuestaNo() {
+      const btnSi = document.getElementById("btnSi");
+      const btnNo = document.getElementById("btnNo");
+
+      if (nivel < 10) {
+        nivel++;
+        btnSi.className = "yes size" + nivel;
+      }
+
+      if (nivel === 10) {
+        btnNo.remove();
+        btnSi.textContent = "Ya mi amor di que sí 💖";
+        document.getElementById("mensaje").innerHTML = "Ya no hay escapatoria 😍";
+        return;
+      }
+
+      // mover dentro del contenedor .buttons
+      const buttonsRect = document.querySelector(".buttons").getBoundingClientRect();
+      const maxX = buttonsRect.width - btnNo.offsetWidth;
+      const maxY = buttonsRect.height - btnNo.offsetHeight;
+
+      btnNo.style.left = Math.random() * maxX + "px";
+      btnNo.style.top = Math.random() * maxY + "px";
+    }
+  </script>
+</body>
+</html>
